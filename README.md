@@ -70,39 +70,3 @@ para o front-end.
 O banco de dados SQLite (`backend/db/planejamento.db`) é criado
 automaticamente na primeira execução, com todas as tabelas do modelo de
 dados da seção 14 da documentação.
-
-## Rastreabilidade com a documentação
-
-- **RF01–RF03** (autenticação): `routes/auth.js`
-- **RF04–RF10** (controle financeiro): `routes/lancamentos.js`,
-  `routes/categorias.js`
-- **RF11–RF13** (dashboard): `routes/dashboard.js`
-- **RF14–RF18** (metas financeiras): `routes/metas.js`
-- **RF19–RF20** (orçamento e alertas): `routes/orcamentos.js`
-- **RN01–RN09** (todas as regras de negócio, com os mesmos nomes e fórmulas
-  do documento): `utils/regrasNegocio.js`
-- **RNF02/RNF03** (autenticação segura e isolamento dos dados por usuário):
-  `middleware/auth.js` — toda rota exige token JWT e filtra os dados por
-  `usuario_id`, de modo que um usuário nunca acessa dados de outro
-- **RNF01/RNF04** (interface responsiva e intuitiva): `css/style.css`
-  (layout em grid, sidebar colapsável em telas menores)
-- **RNF07** (validação de dados): validações tanto no front-end (atributos
-  HTML `required`, `min`, `minlength`) quanto no back-end (cada rota valida
-  o corpo da requisição antes de gravar no banco)
-
-## Sugestão para as seções pendentes da documentação (seções 17, 22, 23)
-
-- **Seção 17 (Interface do Sistema)**: basta rodar o projeto e printar as
-  telas listadas — todas já estão implementadas e funcionais.
-- **Seção 22 (Cronograma)**: preencher as datas conforme o planejamento da
-  equipe; o código já está pronto para servir de base às demonstrações.
-- **Seção 25 (Segurança da Informação)**: pode citar diretamente o uso de
-  hash de senha com `bcrypt`, autenticação via JWT e isolamento de dados por
-  usuário (`usuario_id` em todas as consultas), já implementados.
-
-## Exemplo de uso das regras de negócio (RN03–RN05, seção 18 da doc.)
-
-Ao cadastrar a meta "Viagem para o Japão" com valor objetivo de R$ 20.000,00,
-valor inicial de R$ 2.000,00 e prazo de 24 meses, o sistema calcula
-automaticamente: valor restante de R$ 18.000,00 e valor mensal necessário de
-R$ 750,00 — exatamente como no exemplo da documentação.
